@@ -1,0 +1,196 @@
+time,status,percent,age_min,error,restarted
+2026-11-25T20:38:53+00:00,ok,94,2,,
+2026-11-25T20:45:02+00:00,ok,99,3,,
+2026-11-25T23:33:32+00:00,ok,93,2,,
+2026-11-25T23:45:02+00:00,ok,92,3,,
+2026-11-26T00:00:20+00:00,check_failed,,,read failed (github): HTTP Error 403: rate limit exceeded,
+2026-11-26T00:15:02+00:00,check_failed,,,read failed (github): HTTP Error 403: rate limit exceeded,
+2026-11-26T00:30:03+00:00,ok,89,1,,
+2026-11-26T00:45:03+00:00,ok,88,1,,
+2026-11-26T05:28:39+00:00,error,87,122,station did not report battery % (is it online in the Anker app?),
+2026-11-26T05:30:05+00:00,error,87,123,station did not report battery % (is it online in the Anker app?),
+2026-11-26T05:45:05+00:00,error,87,138,station did not report battery % (is it online in the Anker app?),
+2026-11-26T06:00:04+00:00,error,87,153,station did not report battery % (is it online in the Anker app?),
+2026-11-26T06:15:05+00:00,error,87,168,station did not report battery % (is it online in the Anker app?),
+2026-11-26T06:30:04+00:00,error,87,183,station did not report battery % (is it online in the Anker app?),
+2026-11-26T06:45:04+00:00,error,87,198,station did not report battery % (is it online in the Anker app?),
+2026-11-26T07:00:05+00:00,error,87,213,station did not report battery % (is it online in the Anker app?),
+2026-11-26T12:05:22+00:00,ok,100,3,,
+2026-11-26T12:15:04+00:00,ok,100,3,,
+2026-11-26T12:30:08+00:00,check_failed,,,read failed (github): HTTP Error 403: rate limit exceeded,
+2026-11-26T12:40:52+00:00,ok,100,2,,
+2026-11-26T12:45:03+00:00,ok,100,1,,
+2026-11-26T12:58:07+00:00,ok,100,4,,
+2026-11-26T13:00:04+00:00,ok,100,0,,
+2026-11-26T13:28:15+00:00,ok,100,2,,
+2026-11-26T13:30:03+00:00,ok,100,4,,
+2026-11-26T13:45:05+00:00,ok,100,3,,
+2026-11-26T14:00:05+00:00,ok,100,3,,
+2026-11-26T14:15:02+00:00,ok,100,2,,
+2026-11-26T14:30:17+00:00,ok,100,1,,
+2026-11-26T14:45:05+00:00,ok,98,0,,
+2026-11-26T15:40:23+00:00,ok,95,3,,
+2026-11-26T15:45:05+00:00,ok,95,3,,
+2026-11-26T16:00:04+00:00,ok,94,2,,
+2026-11-26T17:48:22+00:00,ok,80,5,,
+2026-11-26T18:00:02+00:00,ok,79,1,,
+2026-11-26T18:15:02+00:00,ok,89,0,,
+2026-11-26T20:02:56+00:00,ok,100,3,,
+2026-11-26T20:15:03+00:00,ok,100,5,,
+2026-11-26T20:30:05+00:00,ok,100,4,,
+2026-11-26T20:45:03+00:00,ok,100,3,,
+2026-11-26T21:00:03+00:00,ok,100,2,,
+2026-11-26T21:15:04+00:00,ok,100,2,,
+2026-11-26T21:30:04+00:00,ok,100,1,,
+2026-11-26T21:45:04+00:00,ok,100,0,,
+2026-11-27T00:00:53+00:00,ok,100,5,,
+2026-11-27T00:15:03+00:00,ok,100,3,,
+2026-11-27T00:30:04+00:00,ok,100,3,,
+2026-11-27T00:45:04+00:00,error,100,12,station did not report battery % (is it online in the Anker app?),
+2026-11-27T01:00:03+00:00,error,100,27,station did not report battery % (is it online in the Anker app?),
+2026-11-27T01:15:03+00:00,error,100,42,station did not report battery % (is it online in the Anker app?),
+2026-11-27T08:31:02+00:00,ok,100,3,,
+2026-11-27T08:46:20+00:00,ok,100,3,,
+2026-11-27T09:00:03+00:00,ok,100,1,,
+2026-11-27T09:15:05+00:00,ok,100,0,,
+2026-11-27T09:30:06+00:00,ok,100,5,,
+2026-11-27T09:45:07+00:00,ok,100,4,,
+2026-11-27T10:00:05+00:00,ok,100,3,,
+2026-11-27T10:15:03+00:00,ok,100,2,,
+2026-11-27T10:30:06+00:00,error,100,7,station did not report battery % (is it online in the Anker app?),
+2026-11-27T10:45:06+00:00,error,100,22,station did not report battery % (is it online in the Anker app?),
+2026-11-27T11:00:45+00:00,error,100,38,station did not report battery % (is it online in the Anker app?),
+2026-11-27T11:15:12+00:00,error,100,52,station did not report battery % (is it online in the Anker app?),
+2026-11-27T11:30:15+00:00,error,100,67,station did not report battery % (is it online in the Anker app?),
+2026-11-27T11:45:05+00:00,error,100,82,station did not report battery % (is it online in the Anker app?),
+2026-11-27T12:00:06+00:00,error,100,97,station did not report battery % (is it online in the Anker app?),
+2026-11-27T12:47:32+00:00,error,100,144,station did not report battery % (is it online in the Anker app?),
+2026-11-27T13:00:05+00:00,error,100,157,station did not report battery % (is it online in the Anker app?),
+2026-11-27T13:15:05+00:00,error,100,172,station did not report battery % (is it online in the Anker app?),
+2026-11-27T13:30:04+00:00,ok,90,5,,
+2026-11-27T13:45:05+00:00,ok,89,4,,
+2026-11-27T14:00:05+00:00,ok,100,4,,
+2026-11-27T14:15:05+00:00,ok,100,3,,
+2026-11-27T14:30:12+00:00,ok,100,2,,
+2026-11-27T14:45:05+00:00,ok,100,1,,
+2026-11-27T15:00:04+00:00,ok,100,5,,
+2026-11-27T15:15:03+00:00,ok,100,4,,
+2026-11-27T15:30:06+00:00,ok,100,4,,
+2026-11-27T15:45:23+00:00,ok,100,3,,
+2026-11-27T16:00:02+00:00,ok,100,2,,
+2026-11-27T16:15:23+00:00,ok,100,2,,
+2026-11-27T16:30:02+00:00,ok,100,1,,
+2026-11-27T16:45:02+00:00,ok,100,5,,
+2026-11-27T17:00:28+00:00,ok,100,5,,
+2026-11-27T17:15:03+00:00,ok,99,4,,
+2026-11-27T17:30:03+00:00,ok,97,3,,
+2026-11-27T17:45:03+00:00,ok,95,2,,
+2026-11-27T18:00:04+00:00,ok,94,1,,
+2026-11-27T18:15:02+00:00,ok,92,1,,
+2026-11-27T18:30:03+00:00,ok,91,5,,
+2026-11-27T18:45:05+00:00,ok,90,4,,
+2026-11-27T19:00:18+00:00,ok,88,4,,
+2026-11-27T19:15:03+00:00,ok,87,3,,
+2026-11-27T19:30:04+00:00,ok,85,2,,
+2026-11-27T19:45:03+00:00,ok,84,1,,
+2026-11-27T23:03:59+00:00,ok,100,0,,
+2026-11-27T23:15:08+00:00,ok,100,11,,
+2026-11-27T23:30:04+00:00,stale,100,26,server silent for 26 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-27T23:45:03+00:00,stale,100,41,server silent for 41 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-28T01:36:34+00:00,stale,100,153,server silent for 153 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-28T01:45:04+00:00,stale,100,161,server silent for 161 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-28T02:00:05+00:00,stale,100,176,server silent for 176 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-28T02:15:10+00:00,stale,100,191,server silent for 192 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-28T02:30:03+00:00,stale,100,206,server silent for 206 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-28T02:45:04+00:00,stale,100,221,server silent for 221 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-28T03:00:03+00:00,stale,100,236,server silent for 236 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-28T03:15:03+00:00,stale,100,251,server silent for 251 min,"ssh failed: ker.sh' >/dev/null && echo ALIVE || (/root/anker/start.sh >/dev/null 2>&1; echo RESTARTED)""]' timed out after 40 seconds"
+2026-11-28T03:30:04+00:00,error,100,266,station did not report battery % (is it online in the Anker app?),
+2026-11-28T03:45:04+00:00,error,100,281,station did not report battery % (is it online in the Anker app?),
+2026-11-28T04:00:05+00:00,error,100,296,station did not report battery % (is it online in the Anker app?),
+2026-11-28T04:15:03+00:00,error,100,311,station did not report battery % (is it online in the Anker app?),
+2026-11-28T04:30:04+00:00,error,100,326,station did not report battery % (is it online in the Anker app?),
+2026-11-28T04:45:06+00:00,error,100,341,station did not report battery % (is it online in the Anker app?),
+2026-11-28T05:00:06+00:00,error,100,356,station did not report battery % (is it online in the Anker app?),
+2026-11-28T05:15:04+00:00,error,100,371,station did not report battery % (is it online in the Anker app?),
+2026-11-28T05:30:04+00:00,error,100,386,station did not report battery % (is it online in the Anker app?),
+2026-11-28T05:45:03+00:00,error,100,401,station did not report battery % (is it online in the Anker app?),
+2026-11-28T06:00:03+00:00,ok,100,0,,
+2026-11-28T06:15:03+00:00,ok,100,5,,
+2026-11-28T06:30:05+00:00,ok,100,4,,
+2026-11-28T06:45:04+00:00,ok,100,3,,
+2026-11-28T07:00:04+00:00,stale,100,18,server silent for 18 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-28T07:15:03+00:00,stale,100,33,server silent for 33 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-28T07:30:03+00:00,stale,100,48,server silent for 48 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-28T07:45:03+00:00,stale,100,63,server silent for 63 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-28T08:00:04+00:00,stale,100,78,server silent for 78 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-28T08:15:04+00:00,stale,100,93,server silent for 93 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-28T08:30:04+00:00,stale,100,108,server silent for 108 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-28T08:45:03+00:00,stale,100,123,server silent for 123 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-28T09:00:03+00:00,stale,100,138,server silent for 138 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-28T09:15:03+00:00,stale,100,153,server silent for 153 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-28T09:30:04+00:00,stale,100,168,server silent for 168 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-28T17:08:09+00:00,stale,100,626,server silent for 627 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-28T17:15:04+00:00,stale,100,633,server silent for 633 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-28T17:30:05+00:00,stale,100,648,server silent for 648 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-28T17:45:03+00:00,stale,100,663,server silent for 663 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-28T18:00:03+00:00,stale,100,678,server silent for 678 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-28T18:15:04+00:00,stale,100,693,server silent for 693 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-28T18:30:04+00:00,stale,100,708,server silent for 708 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-28T18:45:03+00:00,stale,100,723,server silent for 723 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-28T19:00:04+00:00,stale,100,738,server silent for 738 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-28T19:15:03+00:00,stale,100,753,server silent for 753 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-28T19:30:03+00:00,stale,100,768,server silent for 768 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-28T19:45:03+00:00,stale,100,783,server silent for 783 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-28T22:57:55+00:00,stale,100,976,server silent for 976 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-28T23:00:04+00:00,stale,100,978,server silent for 978 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-28T23:15:05+00:00,stale,100,993,server silent for 993 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-28T23:30:04+00:00,stale,100,1008,server silent for 1008 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-28T23:45:04+00:00,stale,100,1023,server silent for 1023 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-29T00:00:03+00:00,stale,100,1038,server silent for 1038 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-29T00:15:03+00:00,stale,100,1053,server silent for 1053 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-29T00:30:04+00:00,stale,100,1068,server silent for 1068 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-29T00:45:04+00:00,stale,100,1083,server silent for 1083 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-29T01:00:05+00:00,stale,100,1098,server silent for 1098 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-29T01:15:03+00:00,stale,100,1113,server silent for 1113 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-29T01:30:03+00:00,stale,100,1128,server silent for 1128 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-29T01:45:03+00:00,stale,100,1143,server silent for 1143 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-29T02:00:04+00:00,stale,100,1158,server silent for 1158 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-29T02:15:04+00:00,stale,100,1173,server silent for 1173 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-29T02:30:04+00:00,stale,100,1188,server silent for 1188 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-29T02:45:03+00:00,stale,100,1203,server silent for 1203 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-29T03:00:03+00:00,stale,100,1218,server silent for 1218 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-29T03:15:04+00:00,stale,100,1233,server silent for 1233 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-29T03:30:04+00:00,stale,100,1248,server silent for 1248 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-29T03:45:04+00:00,stale,100,1263,server silent for 1263 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-29T04:00:04+00:00,stale,100,1278,server silent for 1278 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-29T04:15:03+00:00,stale,100,1293,server silent for 1293 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-29T04:30:04+00:00,stale,100,1308,server silent for 1308 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-29T04:45:04+00:00,stale,100,1323,server silent for 1323 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-29T05:00:04+00:00,stale,100,1338,server silent for 1338 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-29T05:15:04+00:00,stale,100,1353,server silent for 1353 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-29T05:30:04+00:00,stale,100,1368,server silent for 1368 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-29T05:45:03+00:00,stale,100,1383,server silent for 1383 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-29T06:00:03+00:00,stale,100,1398,server silent for 1398 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-29T06:15:03+00:00,stale,100,1413,server silent for 1413 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-29T06:30:04+00:00,stale,100,1428,server silent for 1428 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-29T06:45:05+00:00,stale,100,1443,server silent for 1443 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-29T12:37:55+00:00,stale,100,1796,server silent for 1796 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-29T12:45:05+00:00,stale,100,1803,server silent for 1803 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-29T13:00:04+00:00,stale,100,1818,server silent for 1818 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-29T13:15:05+00:00,stale,100,1833,server silent for 1833 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-29T13:30:03+00:00,stale,100,1848,server silent for 1848 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-29T13:45:05+00:00,stale,100,1863,server silent for 1863 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-29T14:00:05+00:00,stale,100,1878,server silent for 1878 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-29T20:55:34+00:00,stale,100,2294,server silent for 2294 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-29T21:00:03+00:00,stale,100,2298,server silent for 2298 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-29T21:15:04+00:00,stale,100,2313,server silent for 2313 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-29T21:30:05+00:00,stale,100,2328,server silent for 2328 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-29T21:45:05+00:00,stale,100,2343,server silent for 2343 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-29T22:00:04+00:00,stale,100,2358,server silent for 2358 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-29T22:15:04+00:00,stale,100,2373,server silent for 2373 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-29T22:30:04+00:00,stale,100,2388,server silent for 2388 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-29T22:45:04+00:00,stale,100,2403,server silent for 2403 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-29T23:00:04+00:00,stale,100,2418,server silent for 2418 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-29T23:15:05+00:00,stale,100,2433,server silent for 2433 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-11-29T23:30:04+00:00,stale,100,2448,server silent for 2448 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
