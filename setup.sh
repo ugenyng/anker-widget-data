@@ -11,8 +11,8 @@ mkdir -p "$A/keys" && cd "$A"
 
 echo ">>> 2/5 Скачиваю скрипты..."
 for f in poll_anker.py run_anker.sh start.sh set_password.py; do curl -fsSL "$RAW/scripts/$f" -o "$f"; done
-sed -i "s#/root/anker#$A#g" run_anker.sh start.sh set_password.py
-sed -i '/http.server 8080/d' start.sh
+# скрипты в репо написаны под /home/orca/anker (vps504); старые версии — под /root/anker
+sed -i -e "s#/root/anker#$A#g" -e "s#/home/orca/anker#$A#g" run_anker.sh start.sh set_password.py
 sed -i '/"python3.12"/d' poll_anker.py
 chmod +x run_anker.sh start.sh
 [ -f anker.json ] || curl -fsSL "$RAW/main/anker.json" -o anker.json
@@ -37,7 +37,13 @@ echo "Проверяю связь со станцией..."
 
 echo ">>> 5/5 Ключ для GitHub"
 [ -f keys/gh_deploy ] || ssh-keygen -t ed25519 -N "" -f keys/gh_deploy -C anker-instabox -q
-( crontab -l 2>/dev/null | grep -v anker/start.sh; echo "@reboot $A/start.sh" ) | crontab -
+# Поллер запускает только cron (не интерактивная/агентская сессия — иначе он умрёт вместе с её cgroup).
+# @reboot — старт при загрузке; */5 — (пере)запуск в течение 5 минут, если run_anker.sh не работает.
+# Сам setup поллер не запускает: первый старт сделает cron.
+( crontab -l 2>/dev/null | grep -v anker/start.sh
+  echo "@reboot $A/start.sh"
+  echo "*/5 * * * * pgrep -f '$A/[r]un_anker.sh' >/dev/null || $A/start.sh"
+) | crontab -
 echo
 echo "================ ГОТОВО. Скопируйте агенту ВСЁ ниже ================"
 echo "Проверка: $(python3 -c "import json;d=json.load(open('$A/anker.json'));print(d.get('percent'),'%','ok' if d.get('ok') else d.get('error'))")"
