@@ -194,3 +194,18 @@ time,status,percent,age_min,error,restarted
 2026-11-29T23:00:04+00:00,stale,100,2418,server silent for 2418 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
 2026-11-29T23:15:05+00:00,stale,100,2433,server silent for 2433 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
 2026-11-29T23:30:04+00:00,stale,100,2448,server silent for 2448 min,ssh failed: ssh: connect to host th-bkk01.altare.global port 30004: No route to host
+2026-12-01T23:29:56+00:00,ok,100,2,,
+2026-12-01T23:30:02+00:00,ok,100,2,,
+2026-12-01T23:30:11+00:00,ok,100,2,,RESTARTED
+2026-12-01T23:30:15+00:00,ok,100,2,,
+2026-12-01T23:45:03+00:00,ok,100,4,,
+2026-12-02T00:00:03+00:00,ok,100,3,,
+2026-12-02T00:15:02+00:00,ok,100,2,,
+2026-12-02T00:30:03+00:00,ok,100,2,,
+2026-12-02T00:45:03+00:00,ok,100,1,,
+2026-12-02T01:00:03+00:00,ok,100,1,,
+2026-12-02T01:15:02+00:00,ok,100,0,,
+2026-12-02T01:30:03+00:00,ok,100,5,,
+2026-12-02T10:59:19+00:00,stale,100,558,server silent for 559 min,RESTARTED
+2026-12-02T11:00:03+00:00,ok,100,1,,
+2026-12-02T11:15:05+00:00,ok,100,5,,

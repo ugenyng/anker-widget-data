@@ -13,7 +13,6 @@ import sys
 from datetime import datetime, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-sys.path.insert(0, os.path.join(HERE, ".venv", "lib", "python3.12", "site-packages"))
 
 from aiohttp import ClientSession  # noqa: E402
 from anker_solix_api import api  # noqa: E402

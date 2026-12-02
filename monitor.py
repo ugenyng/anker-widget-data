@@ -2,7 +2,8 @@
 """Anker widget uptime monitor.
 
 check  : read the published anker.json, append one line to uptime.csv, restart the
-         server poller over SSH when data is stale (>15 min) or the loop is gone.
+         local poller (anker-srv/run_local.sh on this OpenBot host) when its loop is gone
+         or data is stale (>15 min).
          Prints one JSON line: {"status": "ok"|"stale"|"error", ...}
 summary: print uptime stats for the last N hours (default 24) and since start.
 """
@@ -16,8 +17,9 @@ from datetime import datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LOG = os.path.join(HERE, "uptime.csv")
-KEY = os.path.join(os.path.dirname(HERE), ".ssh", "anker_srv")
-SSH = ["ssh", "-i", KEY, "-o", "BatchMode=yes", "-o", "ConnectTimeout=15", "-p", "30004", "root@th-bkk01.altare.global"]
+SRV = os.path.join(os.path.dirname(HERE), "anker-srv")
+LOOP = os.path.join(SRV, "run_local.sh")
+START = os.path.join(SRV, "start_local.sh")
 API = "https://api.github.com/repos/ugenyng/anker-widget-data/contents/anker.json?ref=main"
 STALE_MIN = 15
 GH_TOKEN_FILE = "/var/lib/openbot/.config/OpenBot/agent-api-keys/.vault/agent-250a37a5-606f-40ad-bbd9-f7633207baea/GH_TOKEN"
@@ -27,9 +29,9 @@ def now():
     return datetime.now(timezone.utc)
 
 
-def ssh(cmd, timeout=40):
+def sh(cmd, timeout=40):
     try:
-        r = subprocess.run(SSH + [cmd], capture_output=True, text=True, timeout=timeout)
+        r = subprocess.run(["bash", "-c", cmd], capture_output=True, text=True, timeout=timeout)
         return r.returncode, (r.stdout + r.stderr).strip()
     except Exception as e:  # noqa: BLE001
         return 255, str(e)
@@ -49,12 +51,9 @@ def check():
             d = json.loads(urllib.request.urlopen(urllib.request.Request(API, headers=h), timeout=20).read())
         except Exception:  # noqa: BLE001
             d = None
-        # 2) fallback: read the file straight from the server over SSH
+        # 2) fallback: read the local file written by the poller
         if d is None:
-            rc, out = ssh("cat /root/anker/anker.json")
-            if rc != 0:
-                raise RuntimeError("github and ssh read failed: " + out[-100:])
-            d = json.loads(out)
+            d = json.load(open(os.path.join(SRV, "anker.json")))
         upd = d.get("updatedAt")
         age = (t - datetime.fromisoformat(upd)).total_seconds() / 60 if upd else 9999
         chk = d.get("checkedAt")
@@ -73,10 +72,13 @@ def check():
         row["status"] = "check_failed"  # the monitor itself could not read data; not a server fault
         row["error"] = f"read failed: {e}"[:150]
 
-    if row["status"] == "stale":
-        rc, out = ssh("pgrep -f '^/bin/bash /root/anker/run_anker.sh' >/dev/null && echo ALIVE || "
-                      "(/root/anker/start.sh >/dev/null 2>&1; echo RESTARTED)")
-        row["restarted"] = out.splitlines()[-1] if rc == 0 and out else f"ssh failed: {out[-120:]}"
+    # make sure the local loop runs (no systemd/cron on this host); restart when gone or stale
+    alive = sh(f"pgrep -f '^/bin/bash {LOOP}' >/dev/null")[0] == 0
+    if not alive or row["status"] == "stale":
+        if alive:
+            row["restarted"] = "ALIVE" if row["status"] != "stale" else ""
+        rc, out = sh(f"{START} >/dev/null 2>&1; sleep 2; pgrep -f '^/bin/bash {LOOP}' >/dev/null && echo RESTARTED || echo START_FAILED")
+        row["restarted"] = out.splitlines()[-1] if out else "START_FAILED"
 
     new = not os.path.exists(LOG)
     with open(LOG, "a", newline="") as f:

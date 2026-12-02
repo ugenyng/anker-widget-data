@@ -1,0 +1,1 @@
+anker-solix-api @ git+https://github.com/thomluther/anker-solix-api.git@v3.9.2
