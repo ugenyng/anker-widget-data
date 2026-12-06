@@ -4,6 +4,7 @@ Credentials come only from env vars: ANKER_EMAIL, ANKER_PASSWORD, ANKER_COUNTRY 
 Output (always written, also on error, so the widget can show the problem):
   {"percent": 87, "inputW": 0, "outputW": 120, "updatedAt": "...", "checkedAt": "...", "ok": true, "error": null}
 On error the last good percent/updatedAt are kept and ok=false.
+Derived power-status fields (grid, gridChangedAt, lastOnlineAt, runtimeH, outages) come from status.py.
 """
 import argparse
 import asyncio
@@ -17,11 +18,24 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 from aiohttp import ClientSession  # noqa: E402
 from anker_solix_api import api  # noqa: E402
 
+sys.path.insert(0, HERE)
+import status  # noqa: E402
+from status import grid_from  # noqa: E402
+
 PREFERRED_PN = ("A1783", "A1785")
+STALE_MSG_S = 15 * 60  # device message older than this = station not live
+
+
+class StationOffline(RuntimeError):
+    """Anker cloud answered, but the station itself sent no fresh data."""
 
 
 def now() -> str:
     return datetime.now(timezone.utc).isoformat(timespec="seconds")
+
+
+def iso(ts) -> str:
+    return datetime.fromtimestamp(ts, timezone.utc).isoformat(timespec="seconds")
 
 
 def num(v):
@@ -103,9 +117,17 @@ async def fetch(wait: int, debug: bool) -> dict:
         if debug:
             print("MQTTDUMP " + json.dumps(data, default=str))
             print("CLOUDKEYS " + json.dumps({k: v for k, v in cloud.items() if not isinstance(v, (dict, list))}, default=str))
-        percent = num(first(data, "battery_soc") or first(cloud, "battery_soc", "battery_level", "battery_power"))
-        if percent is None:
-            raise RuntimeError("station did not report battery % (is it online in the Anker app?)")
+        wifi_online = cloud.get("wifi_online")
+        if data.get("battery_soc") in (None, ""):
+            # No realtime MQTT message from the station during this run. Cloud values (if any) are
+            # stale, so do not use them: the station is offline (or the Anker cloud failed).
+            if wifi_online is False:
+                raise StationOffline("станция не в сети (Anker: wifi_online=false)")
+            raise StationOffline("станция не в сети: нет данных от станции (did not report)")
+        msg_ts = num(data.get("msg_timestamp"))
+        if msg_ts and int(datetime.now(timezone.utc).timestamp()) - msg_ts > STALE_MSG_S:
+            raise StationOffline(f"станция не в сети: последние данные от станции {iso(msg_ts)}")
+        percent = num(data.get("battery_soc"))
         def f(k):
             try:
                 return float(data.get(k) or 0)
@@ -135,6 +157,8 @@ async def fetch(wait: int, debug: bool) -> dict:
             "energyWh": num(cloud.get("battery_energy")),
             "wifiSignal": num(cloud.get("wifi_signal")),
             "acOn": str(data.get("ac_output_power_switch")) == "1",
+            "acInPlug": str(data.get("ac_input_plug_status")) == "1",
+            "deviceTs": msg_ts,
             "name": cloud.get("alias") or cloud.get("name") or "Anker",
         }
 
@@ -154,25 +178,34 @@ def main() -> int:
 
     result = dict(prev)
     result["checkedAt"] = now()
+    got, ts = None, None
     try:
         got = asyncio.run(fetch(a.wait, a.debug))
-        result.update(got)
-        result.update({"updatedAt": now(), "ok": True, "error": None})
-        # 24h history for the widget chart: [unix_ts, percent, inputW, outputW]
         ts = int(datetime.now(timezone.utc).timestamp())
+        result.update(got)
+        result.update({"updatedAt": iso(ts), "ok": True, "error": None, "online": True})
+        # 24h history for the widget chart: [unix_ts, percent, inputW, outputW]
         hist = [h for h in (prev.get("history") or []) if isinstance(h, list) and ts - h[0] <= 24 * 3600]
         hist.append([ts, got["percent"], got.get("inputW") or 0, got.get("outputW") or 0])
         result["history"] = hist[-400:]
         rc = 0
-    except Exception as exc:  # noqa: BLE001
-        result.update({"ok": False, "error": str(exc)[:200]})
+    except StationOffline as exc:
+        result.update({"ok": False, "error": str(exc)[:200], "online": False})
         rc = 1
+    except Exception as exc:  # noqa: BLE001
+        result.update({"ok": False, "error": str(exc)[:200], "online": None})
+        rc = 1
+    ts = ts or int(datetime.now(timezone.utc).timestamp())
+    try:
+        status.apply(result, prev, ts, grid_from(got) if got else None)
+    except Exception as exc:  # noqa: BLE001  never let the status logic break the data feed
+        print(now(), "status logic failed:", exc)
     result.pop("status", None)
     tmp = a.out + ".tmp"
     with open(tmp, "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False)
     os.replace(tmp, a.out)
-    print(now(), "ok" if rc == 0 else "error", result.get("percent"), result.get("error") or "")
+    print(now(), "ok" if rc == 0 else "error", result.get("percent"), "grid=%s" % result.get("grid"), result.get("error") or "")
     return rc
 
 

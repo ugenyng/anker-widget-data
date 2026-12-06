@@ -10,7 +10,7 @@ sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq python3 python3-venv 
 mkdir -p "$A/keys" && cd "$A"
 
 echo ">>> 2/5 Скачиваю скрипты..."
-for f in poll_anker.py run_anker.sh start.sh set_password.py; do curl -fsSL "$RAW/scripts/$f" -o "$f"; done
+for f in poll_anker.py status.py run_anker.sh start.sh set_password.py; do curl -fsSL "$RAW/scripts/$f" -o "$f"; done
 # скрипты в репо написаны под /home/orca/anker (vps504); старые версии — под /root/anker
 sed -i -e "s#/root/anker#$A#g" -e "s#/home/orca/anker#$A#g" run_anker.sh start.sh set_password.py
 sed -i '/"python3.12"/d' poll_anker.py
