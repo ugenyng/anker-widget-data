@@ -61,6 +61,17 @@ async def fetch(wait: int, debug: bool) -> dict:
 
     async with ClientSession() as session:
         myapi = api.AnkerSolixApi(email, password, countryId=country, websession=session)
+        # Since 2026-12-14 the Anker cloud returns an empty update_time for the energy offset,
+        # which crashes the library. The offset is optional (energy stats), so never let it fail the poll.
+        _orig_offset = myapi.get_device_energy_offset
+
+        async def _safe_offset(*args, **kwargs):
+            try:
+                return await _orig_offset(*args, **kwargs)
+            except Exception:  # noqa: BLE001
+                return {}
+
+        myapi.get_device_energy_offset = _safe_offset
         await myapi.async_authenticate()
         await myapi.update_sites()
         await myapi.update_device_details()

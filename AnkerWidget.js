@@ -146,6 +146,14 @@ function power(d) {
   const lastOnline = d.lastOnlineAt || d.updatedAt;
   const age = minsAgo(lastOnline);
   const pct = d.percent != null ? d.percent + "%" : "—";
+  const stationSilent = d.online === false || (d.online === undefined && /did not report|не в сети/.test(d.error || ""));
+  // a failed poll (our server / Anker cloud) is not "no link with the station": say so even when it lasts long
+  if (d.ok === false && !stationSilent && !d.offline) {
+    return {
+      kind: "error", emoji: "⚪", color: new Color("#c7c7cc"), title: "Ошибка Anker",
+      detail: "данные " + kyiv(lastOnline || d.updatedAt), extra: age > OFFLINE_MIN ? "было " + pct : "", short: "!", // the error text is in the footer
+    };
+  }
   if (!lastOnline || age > OFFLINE_MIN) {
     const since = lastOnline ? kyiv(lastOnline) : "";
     return {
@@ -155,19 +163,14 @@ function power(d) {
       short: "?",
     };
   }
-  const stationSilent = d.online === false || (d.online === undefined && /did not report|не в сети/.test(d.error || ""));
-  if (d.ok === false && !stationSilent) {
-    return {
-      kind: "error", emoji: "⚪", color: new Color("#c7c7cc"), title: "Ошибка Anker",
-      detail: "данные " + kyiv(d.updatedAt), extra: "", short: "!", // the error text is in the footer
-    };
-  }
   const grid = d.grid === "on" || d.grid === "off" ? d.grid : hasIn(d) ? "on" : "off";
   const since = d.grid === grid && d.gridChangedAt ? d.gridChangedAt : sinceFromHistory(d, grid === "on");
+  // after a long gap in data the real start is unknown: gridChangedAt is only "not later than"
+  const approx = d.grid === grid && d.gridChangedApprox === true;
   if (grid === "on") {
     return {
       kind: "on", emoji: "🟢", color: new Color("#30d158"), title: "Свет есть",
-      detail: since ? "с " + kyiv(since) : "", extra: "", since, short: "⚡︎",
+      detail: since ? "с " + (approx ? "~" : "") + kyiv(since) : "", extra: "", since, short: "⚡︎",
     };
   }
   const p = d.percent ?? 0, out = d.outputW || 0;
@@ -176,7 +179,7 @@ function power(d) {
   const rts = hoursShort(rt);
   return {
     kind: "off", emoji: "🔴", color: new Color("#ff453a"), title: "Света нет",
-    detail: durMin(minsAgo(since)), extra: rts ? "хватит на ~" + rts : "нагрузки нет", since, runtime: rts, short: "нет",
+    detail: (approx ? "≥ " : "") + durMin(minsAgo(since)), extra: rts ? "хватит на ~" + rts : "нагрузки нет", since, runtime: rts, short: "нет",
   };
 }
 
@@ -531,10 +534,11 @@ function large(w, d, st, col, ps) {
   for (const o of outs.slice(0, 3)) {
     const row = w.addStack();
     row.centerAlignContent();
-    txt(row, (o.type === "off" ? "🔴 " : "🟠 нет связи ") + kyiv(o.start) + "–" + (o.end ? kyiv(o.end, true) : "сейчас"),
-        Font.systemFont(11), WHITE);
+    // startApprox/endApprox: real start/end unknown (gap in data), so the duration is a lower bound
+    txt(row, (o.type === "off" ? "🔴 " : "🟠 нет связи ") + (o.startApprox ? "~" : "") + kyiv(o.start) + "–" +
+        (o.end ? (o.endApprox ? "~" : "") + kyiv(o.end, true) : "сейчас"), Font.systemFont(11), WHITE);
     row.addSpacer();
-    txt(row, durMin(o.minutes), Font.semiboldRoundedSystemFont(11), o.end ? DIM : WHITE);
+    txt(row, (o.startApprox || o.endApprox ? "≥ " : "") + durMin(o.minutes), Font.semiboldRoundedSystemFont(11), o.end ? DIM : WHITE);
   }
   w.addSpacer();
   footer(w, d);
